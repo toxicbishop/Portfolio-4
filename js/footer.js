@@ -23,17 +23,18 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   
     // Define particle images
+    const base = import.meta.env.BASE_URL;
     const imagePaths = [
-      "/images/work-items/kssem-Clg-ERP-Dashboard.png",
-      "/images/work-items/IPL-Dashboard.png",
-      "/images/work-items/Dashboard-Chain-of-Thought.png",
-      "/images/work-items/nanoGPT-interface.png",
-      "/images/work-items/chat-bot.png",
-      "/images/work-items/weather-cli-gif.gif",
-      "/images/work-items/Dsa-Study-Hub-Homepage.png",
-      "/images/work-items/CRYPTVAULT.png",
-      "/images/work-items/voting-system.gif",
-      "/images/work-items/costoflivingbenagluru.png"
+      `${base}images/work-items/kssem-Clg-ERP-Dashboard.png`,
+      `${base}images/work-items/IPL-Dashboard.png`,
+      `${base}images/work-items/Dashboard-Chain-of-Thought.png`,
+      `${base}images/work-items/nanoGPT-interface.png`,
+      `${base}images/work-items/chat-bot.png`,
+      `${base}images/work-items/weather-cli-gif.gif`,
+      `${base}images/work-items/Dsa-Study-Hub-Homepage.png`,
+      `${base}images/work-items/CRYPTVAULT.png`,
+      `${base}images/work-items/voting-system.gif`,
+      `${base}images/work-items/costoflivingbenagluru.png`
     ];
     const imageParticleCount = imagePaths.length;
   

@@ -56,28 +56,22 @@ document.addEventListener("DOMContentLoaded", () => {
     // Handle empty or invalid links
     if (!href || href === "#" || href === "") return true;
 
-    const currentPath = window.location.pathname; // Current page path
+    const base = import.meta.env.BASE_URL;
+    const normalizedBase = base.replace(/\/+$/, "");
+    const currentUrl = new URL(window.location.href);
+    const targetUrl = new URL(href, window.location.href);
 
-    // Direct path match
-    if (href === currentPath) return true;
+    const normalizePath = (pathname) => {
+      const trimmed = pathname.replace(/\/+$/, "");
+      if (trimmed === "" || trimmed === normalizedBase) {
+        return `${base}index.html`;
+      }
+      return pathname.endsWith("/") ? `${pathname}index.html` : pathname;
+    };
 
-    // Handle root/index page variations
-    if (
-      (currentPath === "/" || currentPath === "/index.html") &&
-      (href === "/" ||
-        href === "/index.html" ||
-        href === "index.html" ||
-        href === "./index.html")
-    ) {
-      return true;
-    }
-
-    // Compare file names for matching pages
-    const currentFileName = currentPath.split("/").pop() || "index.html";
-    const hrefFileName = href.split("/").pop();
-    if (currentFileName === hrefFileName) return true;
-
-    return false;
+    return (
+      normalizePath(currentUrl.pathname) === normalizePath(targetUrl.pathname)
+    );
   }
 
   // Add click event listeners to all <a> tags

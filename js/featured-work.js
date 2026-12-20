@@ -82,11 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const moveDistance = window.innerWidth * 4; // Distance for title movement
 
     // Array of the specific 4 project images
+    const base = import.meta.env.BASE_URL;
     const projectImages = [
-      "/images/dashboard.png",
-      "/images/work-items/CRYPTVAULT.png",
-      "/images/work-items/voting-system.gif",
-      "/images/work-items/costoflivingbenagluru.png"
+      `${base}images/dashboard.png`,
+      `${base}images/work-items/CRYPTVAULT.png`,
+      `${base}images/work-items/voting-system.gif`,
+      `${base}images/work-items/costoflivingbenagluru.png`
     ];
 
     // Create image cards dynamically

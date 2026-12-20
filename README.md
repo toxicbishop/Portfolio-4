@@ -25,7 +25,7 @@ This portfolio is a carefully crafted digital experience demonstrating advanced 
 *A quick preview of the interactive portfolio and its dynamic animations.*
 
 ## Live Demo
-[View Live Portfolio](https://portfolio-5-liart.vercel.app)
+[View Live Portfolio](https://toxicbishop.github.io/Portfolio-5/)
 
 ## Features
 
@@ -115,7 +115,9 @@ The portfolio uses a CSS custom properties-based color system:
 - Desktop Enhancements (Above 1000px): Complex animation suites, multi-column grid layouts, and advanced hover interactions.
 
 ## Deployment
-The repository is set up for easy deployment on modern hosting platforms such as Vercel, Netlify, or GitHub Pages. Ensure the build command `pnpm build` is executed and the `dist/` output directory is served.
+This repository is configured to deploy automatically to **GitHub Pages** via [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on pushes to `master`. In your repository settings under **Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+
+For other static hosts, run `pnpm build` and serve the `dist/` output directory.
 
 ## Contact
 **Pranav Arun**
