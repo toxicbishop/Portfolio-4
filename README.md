@@ -25,7 +25,7 @@ This portfolio is a carefully crafted digital experience demonstrating advanced 
 *A quick preview of the interactive portfolio and its dynamic animations.*
 
 ## Live Demo
-[View Live Portfolio](https://toxicbishop.github.io/Portfolio-5/)
+[View Live Portfolio](https://toxicbishop.github.io/Portfolio-4/)
 
 ## Features
 
@@ -77,7 +77,7 @@ portfolio/
 ### Local Development
 1. Clone the repository:
    ```bash
-   git clone https://github.com/toxicbishop/Portfolio-5.git
+   git clone https://github.com/toxicbishop/Portfolio-4.git
    ```
 2. Install dependencies:
    ```bash
