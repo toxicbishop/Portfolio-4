@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "/images/work-items/weather-cli-gif.gif",
     "/images/work-items/Dsa-Study-Hub-Homepage.png",
     "/images/work-items/CRYPTVAULT.png",
-    "/images/work-items/voting-system.png",
+    "/images/work-items/voting-system.gif",
     "/images/work-items/costoflivingbenagluru.png"
   ];
   config.imageCount = images.length;
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     isDesktop = window.innerWidth > 1000; // Update desktop state
     if (isDesktop && !wasDesktop) {
       startAnimation(); // Start animation on desktop
-    } else if (!wasDesktop && isDesktop) {
+    } else if (!isDesktop && wasDesktop) {
       stopAnimation(); // Stop animation on mobile
     }
   };

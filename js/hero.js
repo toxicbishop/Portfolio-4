@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "/images/work-items/weather-cli-gif.gif",
     "/images/work-items/Dsa-Study-Hub-Homepage.png",
     "/images/work-items/CRYPTVAULT.png",
-    "/images/work-items/voting-system.png",
+    "/images/work-items/voting-system.gif",
     "/images/work-items/costoflivingbenagluru.png"
   ];
   const totalImages = projectImages.length; // Total number of images for cycling

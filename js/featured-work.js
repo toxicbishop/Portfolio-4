@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const projectImages = [
       "/images/dashboard.png",
       "/images/work-items/CRYPTVAULT.png",
-      "/images/work-items/voting-system.png",
+      "/images/work-items/voting-system.gif",
       "/images/work-items/costoflivingbenagluru.png"
     ];
 
