@@ -9,7 +9,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
+        work: resolve(__dirname, "work.html"),
         contact: resolve(__dirname, "contact.html"),
+        notfound: resolve(__dirname, "404.html"),
       },
     },
     assetsInclude: [
@@ -18,6 +20,7 @@ export default defineConfig({
       "**/*.png",
       "**/*.svg",
       "**/*.gif",
+      "**/*.pdf",
     ],
     copyPublicDir: true,
   },

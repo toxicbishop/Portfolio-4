@@ -1,54 +1,62 @@
 // featured-work.js
 
-// Import GSAP and ScrollTrigger plugin
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Wait for DOM to fully load before executing
 document.addEventListener("DOMContentLoaded", () => {
-  // Check if current page is the homepage; exit if not
   const isHomePage = document.querySelector(".page.home-page");
   if (!isHomePage) return;
 
-  // Register ScrollTrigger plugin with GSAP
   gsap.registerPlugin(ScrollTrigger);
 
-  let scrollTriggerInstance = null; // Stores ScrollTrigger instance for cleanup
+  let scrollTriggerInstance = null;
 
-  // Initialize animations
   const initAnimations = () => {
-    // Disable animations on small screens (width <= 1000px)
+    const featuredTitles = document.querySelector(".featured-titles");
+    const slides = featuredTitles
+      ? Array.from(featuredTitles.querySelectorAll(".featured-title-wrapper"))
+      : [];
+    const indicatorContainer = document.querySelector(".featured-work-indicator");
+    const imagesContainer = document.querySelector(".featured-images");
+
+    if (!featuredTitles || slides.length === 0) return;
+
+    if (scrollTriggerInstance) {
+      scrollTriggerInstance.kill();
+      scrollTriggerInstance = null;
+    }
+
+    // Mobile / tablet fallback: stacked vertical layout with natural flow
     if (window.innerWidth <= 1000) {
-      if (scrollTriggerInstance) {
-        scrollTriggerInstance.kill(); // Clean up existing ScrollTrigger
-        scrollTriggerInstance = null;
-      }
+      gsap.set(featuredTitles, { clearProps: "x,width" });
+      if (imagesContainer) imagesContainer.innerHTML = "";
+      if (indicatorContainer) indicatorContainer.innerHTML = "";
       return;
     }
 
-    // Kill existing ScrollTrigger instance to prevent duplicates
-    if (scrollTriggerInstance) {
-      scrollTriggerInstance.kill();
-    }
+    const slideCount = slides.length;
+    // Dynamically size horizontal track to fit every slide
+    featuredTitles.style.width = `${slideCount * 100}vw`;
+    const moveDistance = window.innerWidth * (slideCount - 1);
 
-    // Create section indicators (e.g., "01", "02", ..., "05") and progress dots
-    const indicatorContainer = document.querySelector(".featured-work-indicator");
-    indicatorContainer.innerHTML = ""; // Clear existing content
-    for (let section = 1; section <= 5; section++) {
-      // Add section number
-      const sectionNumber = document.createElement("p");
-      sectionNumber.className = "mn";
-      sectionNumber.textContent = `0${section}`;
-      indicatorContainer.appendChild(sectionNumber);
-      // Add 10 progress indicators per section
-      for (let i = 0; i < 10; i++) {
-        const indicator = document.createElement("div");
-        indicator.className = "indicator";
-        indicatorContainer.appendChild(indicator);
+    // Build section indicator dots matching actual slide count (capped cleanly for height)
+    if (indicatorContainer) {
+      indicatorContainer.innerHTML = "";
+      const markerCount = Math.min(slideCount, 5);
+      for (let section = 1; section <= markerCount; section++) {
+        const sectionNumber = document.createElement("p");
+        sectionNumber.className = "mn";
+        sectionNumber.textContent = `0${section}`;
+        indicatorContainer.appendChild(sectionNumber);
+        for (let i = 0; i < 6; i++) {
+          const indicator = document.createElement("div");
+          indicator.className = "indicator";
+          indicatorContainer.appendChild(indicator);
+        }
       }
     }
 
-    // Define image card positions for small and large screens
+    // Coordinates for 3D floating background cards
     const featuredCardPosSmall = [
       { y: 100, x: 1000 },
       { y: 1500, x: 100 },
@@ -73,100 +81,86 @@ document.addEventListener("DOMContentLoaded", () => {
       { y: 3000, x: 1950 },
       { y: 500, x: 4500 },
     ];
-    // Select position set based on screen width
     const featuredCardPos =
       window.innerWidth >= 1600 ? featuredCardPosLarge : featuredCardPosSmall;
 
-    // Set up featured titles container
-    const featuredTitles = document.querySelector(".featured-titles");
-    const moveDistance = window.innerWidth * 4; // Distance for title movement
-
-    // Array of the specific 4 project images
     const base = import.meta.env.BASE_URL;
     const projectImages = [
-      `${base}images/dashboard.png`,
+      `${base}images/work-items/Dsa-Study-Hub-Homepage.png`,
       `${base}images/work-items/CRYPTVAULT.png`,
       `${base}images/work-items/voting-system.gif`,
-      `${base}images/work-items/costoflivingbenagluru.png`
+      `${base}images/work-items/costoflivingbenagluru.png`,
+      `${base}images/work-items/kssem-Clg-ERP-Dashboard.png`,
+      `${base}images/work-items/IPL-Dashboard.png`,
+      `${base}images/work-items/Dashboard-Chain-of-Thought.png`,
+      `${base}images/work-items/nanoGPT-interface.png`,
+      `${base}images/work-items/chat-bot.png`,
+      `${base}images/work-items/weather-cli-gif.gif`,
     ];
 
-    // Create image cards dynamically
-    const imagesContainer = document.querySelector(".featured-images");
-    imagesContainer.innerHTML = ""; // Clear existing content
-    for (let i = 0; i < projectImages.length; i++) {
-      const featuredImgCard = document.createElement("div");
-      featuredImgCard.className = `featured-img-card featured-img-card-${i + 1}`;
-      const img = document.createElement("img");
-      img.src = projectImages[i];
-      img.alt = `featured work image ${i + 1}`;
-      featuredImgCard.appendChild(img);
-      // Set initial position from predefined coordinates
-      const position = featuredCardPos[i];
-      gsap.set(featuredImgCard, {
-        x: position.x,
-        y: position.y,
+    if (imagesContainer) {
+      imagesContainer.innerHTML = "";
+      projectImages.forEach((src, i) => {
+        const featuredImgCard = document.createElement("div");
+        featuredImgCard.className = `featured-img-card featured-img-card-${i + 1}`;
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Featured project preview ${i + 1}`;
+        img.loading = "lazy";
+        featuredImgCard.appendChild(img);
+
+        const position = featuredCardPos[i % featuredCardPos.length];
+        gsap.set(featuredImgCard, {
+          x: position.x,
+          y: position.y,
+          z: -1500,
+          scale: 0,
+        });
+        imagesContainer.appendChild(featuredImgCard);
       });
-      imagesContainer.appendChild(featuredImgCard);
     }
 
-    // Initialize image cards with hidden and scaled-down state
     const featuredImgCards = document.querySelectorAll(".featured-img-card");
-    featuredImgCards.forEach((featuredImgCard) => {
-      gsap.set(featuredImgCard, {
-        z: -1500, // Push back in 3D space
-        scale: 0, // Scale down to invisible
-      });
-    });
+    const scrollLength = Math.max(window.innerHeight * 5, slideCount * window.innerHeight * 0.65);
 
-    // Create ScrollTrigger for animation
     scrollTriggerInstance = ScrollTrigger.create({
-      trigger: ".featured-work", // Trigger element
-      start: "top top", // Start when top of trigger hits top of viewport
-      end: `+=${window.innerHeight * 5}px`, // Extend scroll distance
-      pin: true, // Pin section during scroll
-      scrub: 1, // Smoothly tie animations to scroll position
+      trigger: ".featured-work",
+      start: "top top",
+      end: `+=${scrollLength}px`,
+      pin: true,
+      scrub: 1,
       onUpdate: (self) => {
-        // Move titles horizontally based on scroll progress
         const xPosition = -moveDistance * self.progress;
-        gsap.set(featuredTitles, {
-          x: xPosition,
-        });
+        gsap.set(featuredTitles, { x: xPosition });
 
-        // Animate image cards (z-position and scale) with stagger
+        const step = 0.8 / Math.max(1, featuredImgCards.length);
         featuredImgCards.forEach((featuredImgCard, index) => {
-          const staggerOffset = index * 0.2; // Delay per card (increased for 4 cards)
-          const scaledProgress = (self.progress - staggerOffset) * 2; // Adjust progress
-          const individualProgress = Math.max(0, Math.min(1, scaledProgress)); // Clamp to [0,1]
-          const newZ = -1500 + (1500 + 1500) * individualProgress; // Move from -1500 to 1500
-          const scaleProgress = Math.min(1, individualProgress * 10); // Faster scale change
-          const scale = Math.max(0, Math.min(1, scaleProgress)); // Clamp scale to [0,1]
-          gsap.set(featuredImgCard, {
-            z: newZ,
-            scale: scale,
-          });
+          const staggerOffset = index * step;
+          const scaledProgress = (self.progress - staggerOffset) * 2.5;
+          const individualProgress = Math.max(0, Math.min(1, scaledProgress));
+          const newZ = -1500 + 3000 * individualProgress;
+          const scale = Math.max(0, Math.min(1, individualProgress * 10));
+          gsap.set(featuredImgCard, { z: newZ, scale });
         });
 
-        // Update indicator opacity based on scroll progress
         const indicators = document.querySelectorAll(".indicator");
-        const totalIndicators = indicators.length;
-        const progressPerIndicator = 1 / totalIndicators;
+        const progressPerIndicator = 1 / Math.max(1, indicators.length);
         indicators.forEach((indicator, index) => {
           const indicatorStart = index * progressPerIndicator;
-          const indicatorOpacity = self.progress > indicatorStart ? 1 : 0.2;
           gsap.to(indicator, {
-            opacity: indicatorOpacity,
-            duration: 0.3, // Smooth opacity transition
+            opacity: self.progress > indicatorStart ? 1 : 0.2,
+            duration: 0.25,
           });
         });
       },
     });
   };
 
-  // Run animations on page load
   initAnimations();
 
-  // Re-run animations on window resize to recalculate positions and trigger points
+  let resizeTimer;
   window.addEventListener("resize", () => {
-    initAnimations();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(initAnimations, 150);
   });
 });

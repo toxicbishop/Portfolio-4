@@ -3,8 +3,101 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pranav Arun | Portfolio</title>
+
+    <!-- Primary Meta Tags -->
+    <title>Pranav Arun | Backend, Full-Stack &amp; AI/ML Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Pranav Arun — Computer Science &amp; Business Systems student and backend, full-stack, and AI/ML developer in Bengaluru building scalable systems, cloud apps, and LLM tools."
+    />
+    <meta
+      name="keywords"
+      content="Pranav Arun, toxicbishop, Full-Stack Developer, Backend Developer, AI/ML, Cloud Engineer, Next.js, React, Go, Python, Node.js, Bengaluru, Portfolio"
+    />
+    <meta name="author" content="Pranav Arun" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://toxicbishop.github.io/Portfolio-4/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pranav Arun" />
+    <meta property="og:title" content="Pranav Arun | Backend, Full-Stack &amp; AI/ML Portfolio" />
+    <meta
+      property="og:description"
+      content="Backend developer, AI/ML enthusiast, and CSBS student in Bengaluru building distributed systems, cloud apps, and interactive web experiences."
+    />
+    <meta property="og:url" content="https://toxicbishop.github.io/Portfolio-4/" />
+    <meta property="og:image" content="https://toxicbishop.github.io/Portfolio-4/images/og-portfolio.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pranav Arun Portfolio preview card" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pranav Arun | Backend, Full-Stack &amp; AI/ML Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Backend developer, AI/ML enthusiast, and CSBS student in Bengaluru building distributed systems, cloud apps, and interactive web experiences."
+    />
+    <meta name="twitter:image" content="https://toxicbishop.github.io/Portfolio-4/images/og-portfolio.png" />
+
+    <!-- Favicon -->
     <link rel="icon" href="/images/global/site-icon.png" />
+
+    <!-- Early theme init to avoid flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("portfolio-4-theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pranav Arun",
+        "url": "https://toxicbishop.github.io/Portfolio-4/",
+        "email": "mailto:pranavarun19@gmail.com",
+        "jobTitle": "Software Development Student & Backend / AI Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "addressCountry": "India"
+        },
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "K. S. School of Engineering & Management"
+        },
+        "knowsAbout": [
+          "Full-Stack Development",
+          "Backend Engineering",
+          "Machine Learning",
+          "Cloud Computing",
+          "Go",
+          "Python",
+          "TypeScript",
+          "Next.js",
+          "React",
+          "Node.js"
+        ],
+        "sameAs": [
+          "https://github.com/toxicbishop",
+          "https://gitlab.com/toxicbishop",
+          "https://www.linkedin.com/in/pranav-arun",
+          "https://x.com/Pranav63076884",
+          "https://www.instagram.com/toxicbishop_",
+          "https://discordapp.com/users/701732138269016064"
+        ]
+      }
+    </script>
 
     <link rel="stylesheet" href="/css/transition.css" />
     <link rel="stylesheet" href="/css/fonts.css" />
@@ -14,10 +107,9 @@
     <link rel="stylesheet" href="/css/about.css" />
     <link rel="stylesheet" href="/css/contact.css" />
     <link rel="stylesheet" href="/css/footer.css" />
-
   </head>
   <body>
-    <!-- page transition  -->
+    <!-- page transition -->
     <div class="transition">
       <div class="transition-overlay overlay-1"></div>
       <div class="transition-overlay overlay-2"></div>
@@ -27,70 +119,101 @@
     </div>
 
     <div class="page home-page">
-        <!-- nav -->
-        <nav>
-          <div class="logo">
-            <div class="logo-container">
-              <p class="mn"><a href="./">P ✦ A</a></p>
-            </div>
+      <!-- nav -->
+      <nav>
+        <div class="logo">
+          <div class="logo-container">
+            <p class="mn"><a href="./">P ✦ A</a></p>
           </div>
-          <div class="menu-toggle-btn">
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle-btn" aria-label="Switch to dark theme" aria-pressed="false">
+            <span class="theme-label">Dark</span>
+          </button>
+          <div class="menu-toggle-btn" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false">
             <div class="menu-toggle-btn-wrapper">
               <p class="mn open-label">Menu</p>
               <p class="mn close-label">Close</p>
             </div>
           </div>
-        </nav>
-  
-        <div class="nav-overlay">
-          <div class="nav-items">
+        </div>
+      </nav>
+
+      <div class="nav-overlay">
+        <div class="nav-items">
+          <div class="nav-items-primary">
             <div class="nav-item active">
               <p><a href="./">Home</a></p>
             </div>
-
-            <!-- Might add in future but disabled for now - Prashant -->
-            <!-- <div class="nav-item">
-              <p><a href="/work">Work</a></p>
-            </div>
             <div class="nav-item">
-              <p><a href="/about">About</a></p>
-            </div> -->
+              <p><a href="./work.html">Work</a></p>
+            </div>
             <div class="nav-item">
               <p><a href="./contact.html">Contact</a></p>
             </div>
           </div>
-          <div class="nav-footer">
-            <div class="nav-footer-item">
-              <div class="nav-footer-item-header">
-                <p class="mn">Find Me</p>
-              </div>
-              <div class="nav-footer-item-copy">
-                <p class="mn"><a href="https://github.com/toxicbishop" target="_blank" rel="noopener noreferrer">Github</a></p>
-                <p class="mn"><a href="https://www.linkedin.com/in/pranav-arun" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-                <p class="mn"><a href="https://www.instagram.com/toxicbishop_" target="_blank" rel="noopener noreferrer">Instagram</a></p>
-              </div>
+          <div class="nav-items-secondary">
+            <div class="nav-item">
+              <p><a href="#about">About</a></p>
             </div>
-            <div class="nav-footer-item">
-              <div class="nav-footer-item-copy">
-                <p class="mn"></p>
-              </div>
+            <div class="nav-item">
+              <p><a href="#education">Education</a></p>
             </div>
-            <div class="nav-footer-item">
-              <div class="nav-footer-item-header">
-                <p class="mn">Get in Touch</p>
-              </div>
-              <div class="nav-footer-item-copy">
-                <p class="mn">
-                  <a href="mailto:pranavarun19@gmail.com" target="_blank" rel="noopener noreferrer"
-                    >pranavarun19@gmail.com</a
-                  >
-                </p>
-              </div>
+            <div class="nav-item">
+              <p><a href="#projects">Featured</a></p>
+            </div>
+            <div class="nav-item">
+              <p><a href="#skills">Skills</a></p>
+            </div>
+            <div class="nav-item">
+              <p><a href="#experience">Experience</a></p>
+            </div>
+            <div class="nav-item">
+              <p><a href="#hackathons">Hackathons</a></p>
+            </div>
+            <div class="nav-item">
+              <p><a href="#certifications">Certifications</a></p>
             </div>
           </div>
         </div>
-             
-        <!-- home - hero -->
+        <div class="nav-footer">
+          <div class="nav-footer-item">
+            <div class="nav-footer-item-header">
+              <p class="mn">Find Me</p>
+            </div>
+            <div class="nav-footer-item-copy">
+              <p class="mn"><a href="https://github.com/toxicbishop" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+              <p class="mn"><a href="https://gitlab.com/toxicbishop" target="_blank" rel="noopener noreferrer">GitLab</a></p>
+              <p class="mn"><a href="https://www.linkedin.com/in/pranav-arun" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+              <p class="mn"><a href="https://x.com/Pranav63076884" target="_blank" rel="noopener noreferrer">X</a></p>
+              <p class="mn"><a href="https://www.instagram.com/toxicbishop_" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+              <p class="mn"><a href="https://discordapp.com/users/701732138269016064" target="_blank" rel="noopener noreferrer">Discord</a></p>
+            </div>
+          </div>
+          <div class="nav-footer-item">
+            <div class="nav-footer-item-copy">
+              <p class="mn">
+                <a href="./assets/Pranav-Arun-Resume.pdf" download="Pranav-Arun-Resume.pdf">Resume ↓</a>
+              </p>
+            </div>
+          </div>
+          <div class="nav-footer-item">
+            <div class="nav-footer-item-header">
+              <p class="mn">Get in Touch</p>
+            </div>
+            <div class="nav-footer-item-copy">
+              <p class="mn">
+                <a href="mailto:pranavarun19@gmail.com">pranavarun19@gmail.com</a>
+              </p>
+              <p class="mn">
+                <a href="https://www.paypal.com/paypalme/toxicbishop" target="_blank" rel="noopener noreferrer">PayPal</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- home - hero -->
       <section class="hero">
         <div class="hero-header-wrapper">
           <div class="hero-header hero-header-1">
@@ -102,13 +225,16 @@
         </div>
         <div class="hero-footer">
           <div class="hero-footer-symbols">
-            <img src="/images/global/symbols.png" alt="" />
+            <img src="/images/global/symbols.png" alt="" class="theme-only-light" />
+            <img src="/images/global/symbols-light.png" alt="" class="theme-only-dark" />
           </div>
           <div class="hero-footer-scroll-down">
-            <p class="mn"><a href="mailto:pranavarun19@gmail.com" class="resume-link"> Get in Touch</a></p>
+            <p class="mn">
+              <a href="./assets/Pranav-Arun-Resume.pdf" download="Pranav-Arun-Resume.pdf" class="resume-link">Download Resume ↓</a>
+            </p>
           </div>
           <div class="hero-footer-tags">
-            <p class="mn">Showcase Mode: ON </p>
+            <p class="mn">Showcase Mode: ON</p>
           </div>
         </div>
       </section>
@@ -116,95 +242,177 @@
       <!-- home - hero img holder -->
       <section class="hero-img-holder">
         <div class="hero-img">
-          <img src="/images/hero/img1.jpg" alt="" />
+          <img src="/images/hero/img1.jpg" alt="Featured project showcase" />
         </div>
       </section>
 
+      <!-- about - about hero -->
+      <section class="about-hero" id="about">
+        <div class="about-hero-header">
+          <h1>Hi, I'm</h1>
+          <h1>Pranav</h1>
+        </div>
+        <div class="about-hero-bio">
+          <p class="ss">
+            A passionate backend developer &amp; AI enthusiast dedicated to building robust systems and solving complex problems with modern tech.
+            Currently studying Computer Science and Business Systems in Bengaluru, learning System Design, and building LLM-powered apps, distributed backends, and cloud-native solutions.
+            Enthusiast in Cyber Security, Artificial Intelligence, RAG pipelines, and Machine Learning.
+          </p>
+          <p class="mn">Code / Design / Craft / Repeat</p>
+          <div class="about-actions">
+            <a href="./assets/Pranav-Arun-Resume.pdf" download="Pranav-Arun-Resume.pdf" class="action-pill">Download Resume ↓</a>
+            <a href="./work.html" class="action-pill secondary">View All Projects →</a>
+          </div>
+        </div>
+        <div class="about-hero-portrait">
+          <img src="/images/profile.png" alt="Pranav Arun Portrait" />
+        </div>
+      </section>
 
+      <!-- home - education & spoken languages -->
+      <section class="edu-lang-section" id="education">
+        <div class="edu-lang-grid">
+          <div class="edu-col">
+            <h2>Education</h2>
+            <div class="edu-card">
+              <div class="edu-card-top">
+                <div>
+                  <h3>B.E. in Computer Science and Business Systems</h3>
+                  <p class="edu-school">K. S. School of Engineering &amp; Management</p>
+                </div>
+                <span class="edu-badge">2023 – 2027</span>
+              </div>
+              <p class="edu-location">Bengaluru, Karnataka, India</p>
+              <ul class="edu-points">
+                <li>Building a foundation in computer science and business systems principles.</li>
+                <li>Focusing on software engineering, databases, data structures, and system design.</li>
+                <li>Active participant in technical workshops and national-level hackathons.</li>
+              </ul>
+            </div>
 
-<!-- about - about hero -->
-<section class="about-hero">
-    <div class="about-hero-header">
-      <h1>Hi, I'm</h1>
-      <h1>Pranav</h1>
-    </div>
-    <div class="about-hero-bio">
-      <p class="ss">
-        A passionate backend developer &amp; AI enthusiast dedicated to building robust systems and solving complex problems with modern tech.
-        Currently learning System Design &amp; exploring LLM-powered apps.
-        Exploring new technologies and building software solutions and quick hacks.
-        Studying Computer Science and Business Systems.
-        Backend Developer &amp; AI/ML Enthusiast.
-        Enthusiast in Cyber Security, Artificial Intelligence, RAG apps and Machine Learning.
-      </p>
-      <p class="mn">Code / Design / Craft / Repeat</p>
-    </div>
-    <div class="about-hero-portrait">
-      <img
-        src="/images/profile.png"
-        alt="Pranav Arun Portrait"
-      />
-    </div>
-  </section>
+            <div class="edu-card">
+              <div class="edu-card-top">
+                <div>
+                  <h3>Pre-University (PCME)</h3>
+                  <p class="edu-school">St. Claret Pre University College</p>
+                </div>
+                <span class="edu-badge">2021 – 2023</span>
+              </div>
+              <p class="edu-location">Bengaluru, Karnataka, India</p>
+              <ul class="edu-points">
+                <li>Studied Physics, Chemistry, Mathematics, and Electronics.</li>
+                <li>Learned Arduino &amp; electronics fundamentals and built a voice-controlled robot.</li>
+              </ul>
+            </div>
+          </div>
 
-
-
-
-
-
-
-
-
-
-
-
-      
+          <div class="lang-col">
+            <h2>Languages</h2>
+            <div class="lang-card">
+              <div class="lang-row">
+                <span class="lang-name">English</span>
+                <div class="lang-dots" aria-label="2 of 3 proficiency">
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot"></span>
+                </div>
+              </div>
+              <div class="lang-row">
+                <span class="lang-name">Kannada</span>
+                <div class="lang-dots" aria-label="3 of 3 proficiency">
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot filled"></span>
+                </div>
+              </div>
+              <div class="lang-row">
+                <span class="lang-name">Telugu</span>
+                <div class="lang-dots" aria-label="3 of 3 proficiency">
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot filled"></span>
+                </div>
+              </div>
+              <div class="lang-row">
+                <span class="lang-name">Hindi</span>
+                <div class="lang-dots" aria-label="2 of 3 proficiency">
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot filled"></span>
+                  <span class="lang-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- home - featured work -->
-      <section class="featured-work">
+      <section class="featured-work" id="projects">
         <div class="featured-images"></div>
         <div class="featured-titles">
           <div class="featured-title-wrapper">
             <h1 class="featured-title">Featured Projects</h1>
+            <p class="featured-desc">Scroll to explore flagship systems, AI/ML apps, hackathon builds, and developer tools — or jump to the full archive below.</p>
           </div>
+
           <div class="featured-title-wrapper">
             <div class="featured-title-img">
               <img src="/images/work-items/Dsa-Study-Hub-Homepage.png" alt="DSA Study Hub" />
             </div>
-            <h1 class="featured-title"><a href="https://dsa-study-hub.vercel.app" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">DSA Study Hub</a></h1>
-            <p class="featured-desc">An interactive educational web application designed to streamline the learning process for Data Structures and Algorithms (DSA). Built with a modern tech stack featuring Next.js, TypeScript, and Tailwind CSS.</p>
+            <h1 class="featured-title"><a href="https://dsa-study-hub.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">DSA Study Hub</a></h1>
+            <p class="featured-desc">An interactive educational platform to master Data Structures &amp; Algorithms — featuring browser-based simulations, C source code viewer, and playgrounds built with Next.js, TypeScript, Tailwind CSS, Node.js, and MongoDB.</p>
+            <div class="featured-links">
+              <a href="https://dsa-study-hub.vercel.app/" target="_blank" rel="noopener noreferrer" class="featured-link-pill primary">Live Demo ↗</a>
+              <a href="https://github.com/toxicbishop/DSA-Study-Hub" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
+
           <div class="featured-title-wrapper">
             <div class="featured-title-img">
-              <img src="/images/work-items/CRYPTVAULT.png" alt="" />
+              <img src="/images/work-items/CRYPTVAULT.png" alt="Crypt Vault" />
             </div>
             <h1 class="featured-title"><a href="https://github.com/toxicbishop/Crypt-Vault" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Crypt Vault</a></h1>
-            <p class="featured-desc">CryptVault — Secure AES-256 file encryption with blockchain-based audit logging for tamper-resistant compliance tracking and forensic verification.</p>
+            <p class="featured-desc">Secure AES-256 file encryption with blockchain-based audit logging for tamper-resistant compliance tracking and forensic verification.</p>
             <p class="featured-collabs">Collaborators: <a href="https://github.com/Rohithgaloth" target="_blank" rel="noopener noreferrer">@Rohithgaloth</a>, <a href="https://github.com/Mohammed0572" target="_blank" rel="noopener noreferrer">@Mohammed0572</a>, <a href="https://github.com/supr1795" target="_blank" rel="noopener noreferrer">@supr1795</a></p>
+            <div class="featured-links">
+              <a href="https://github.com/toxicbishop/Crypt-Vault" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
+
           <div class="featured-title-wrapper">
             <div class="featured-title-img">
-              <img src="/images/work-items/voting-system.gif" alt="Voting System" />
+              <img src="/images/work-items/voting-system.gif" alt="Multimodal Blockchain Voting System" />
             </div>
-            <h1 class="featured-title"><a href="https://github.com/Mohammed0572/VotingSystem" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Voting System</a></h1>
+            <h1 class="featured-title"><a href="https://github.com/Mohammed0572/Multimodel-Voting-System" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Voting System</a></h1>
             <p class="featured-desc">A tamper-proof election platform integrating biometric facial recognition with decentralized Ethereum ledgers.</p>
             <p class="featured-collabs">Collaborators: <a href="https://github.com/Rohithgaloth" target="_blank" rel="noopener noreferrer">@Rohithgaloth</a>, <a href="https://github.com/Mohammed0572" target="_blank" rel="noopener noreferrer">@Mohammed0572</a>, <a href="https://github.com/supr1795" target="_blank" rel="noopener noreferrer">@supr1795</a></p>
+            <div class="featured-links">
+              <a href="https://github.com/Mohammed0572/Multimodel-Voting-System" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
+
           <div class="featured-title-wrapper">
             <div class="featured-title-img">
-              <img src="/images/work-items/costoflivingbenagluru.png" alt="" />
+              <img src="/images/work-items/costoflivingbenagluru.png" alt="Cost of Living in Bengaluru" />
             </div>
-            <h1 class="featured-title"><a href="https://github.com/Mohammed0572/bengaluru-cost-explorer" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Cost of living in Bengaluru</a></h1>
-            <p class="featured-desc">An interactive React and Express dashboard to explore cost of living trends in Bengaluru, featuring lifestyle calculators, neighborhood filters, and real-estate insights.</p>
+            <h1 class="featured-title"><a href="https://mohammed0572.github.io/bengaluru-cost-explorer/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Cost of Living in Bengaluru</a></h1>
+            <p class="featured-desc">An interactive React and Node.js dashboard to explore cost of living trends in Bengaluru, featuring lifestyle calculators, neighborhood filters, and real-estate insights.</p>
             <p class="featured-collabs">Collaborators: <a href="https://github.com/Rohithgaloth" target="_blank" rel="noopener noreferrer">@Rohithgaloth</a>, <a href="https://github.com/Mohammed0572" target="_blank" rel="noopener noreferrer">@Mohammed0572</a>, <a href="https://github.com/supr1795" target="_blank" rel="noopener noreferrer">@supr1795</a></p>
+            <div class="featured-links">
+              <a href="https://mohammed0572.github.io/bengaluru-cost-explorer/" target="_blank" rel="noopener noreferrer" class="featured-link-pill primary">Live Demo ↗</a>
+              <a href="https://github.com/Mohammed0572/bengaluru-cost-explorer" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
             <div class="featured-title-img">
               <img src="/images/work-items/kssem-Clg-ERP-Dashboard.png" alt="KSSEM College ERP System" />
             </div>
-            <h1 class="featured-title"><a href="https://github.com/toxicbishop/KSSEM-College-ERP-System" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">KSSEM College ERP System</a></h1>
-            <p class="featured-desc">A modern, AI-powered College ERP system built with Next.js and Firebase. Features role-based dashboards (Student, Faculty, Admin), attendance tracking with Genkit AI analytics, grade entry, fee management, and secure role management.</p>
+            <h1 class="featured-title"><a href="https://github.com/toxicbishop/KSSEM-College-ERP-System" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">KSSEM College ERP</a></h1>
+            <p class="featured-desc">A modern, AI-powered College ERP system built with Next.js and Firebase featuring role-based dashboards, Genkit AI attendance analytics, grade entry, and fee management.</p>
+            <div class="featured-links">
+              <a href="https://github.com/toxicbishop/KSSEM-College-ERP-System" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
@@ -212,7 +420,10 @@
               <img src="/images/work-items/IPL-Dashboard.png" alt="IPL Winner Prediction" />
             </div>
             <h1 class="featured-title"><a href="https://github.com/toxicbishop/IPL-Winner-Prediction" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">IPL Winner Prediction</a></h1>
-            <p class="featured-desc">ML pipeline predicting IPL tournament winner and match-by-match outcomes from Cricsheet ball-by-ball data. Ensembles Random Forest, XGBoost, LightGBM & Neural Nets with a React dashboard.</p>
+            <p class="featured-desc">ML pipeline predicting IPL tournament winner and match outcomes from Cricsheet ball-by-ball data. Ensembles Random Forest, XGBoost, LightGBM &amp; Neural Nets with a React dashboard.</p>
+            <div class="featured-links">
+              <a href="https://github.com/toxicbishop/IPL-Winner-Prediction" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
@@ -220,7 +431,10 @@
               <img src="/images/work-items/Dashboard-Chain-of-Thought.png" alt="Chain of Thought" />
             </div>
             <h1 class="featured-title"><a href="https://github.com/toxicbishop/Chain-of-Thought" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Chain of Thought</a></h1>
-            <p class="featured-desc">A pure Go Chain-of-Thought reasoning backend featuring a custom, zero-dependency transformer model. It streams real-time reasoning traces via SSE and utilizes Kafka, Redis, and Firebase for event-driven inference and state management.</p>
+            <p class="featured-desc">Pure Go Chain-of-Thought reasoning backend featuring a custom zero-dependency transformer model streaming real-time reasoning traces via SSE with Kafka, Redis, and Firebase.</p>
+            <div class="featured-links">
+              <a href="https://github.com/toxicbishop/Chain-of-Thought" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
@@ -228,17 +442,23 @@
               <img src="/images/work-items/nanoGPT-interface.png" alt="nanoGPT" />
             </div>
             <h1 class="featured-title"><a href="https://nanogpt.streamlit.app" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">nanoGPT</a></h1>
-            <p class="featured-desc">A character-level GPT model built from scratch in PyTorch, exclusively trained to generate text in the style of Shakespeare. Features a modular RAG pipeline.</p>
-            <p class="featured-collabs"><a href="https://github.com/toxicbishop/nanoGPT" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+            <p class="featured-desc">A CPU-friendly character-level GPT from scratch in PyTorch with RoPE, RMSNorm, GQA, and a modular RAG pipeline with Chroma DB.</p>
+            <div class="featured-links">
+              <a href="https://nanogpt.streamlit.app" target="_blank" rel="noopener noreferrer" class="featured-link-pill primary">Live Demo ↗</a>
+              <a href="https://github.com/toxicbishop/nanoGPT" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
             <div class="featured-title-img">
               <img src="/images/work-items/chat-bot.png" alt="Finance Policy RAG Agent" />
             </div>
-            <h1 class="featured-title"><a href="https://finance-rag-dashboard.streamlit.app" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Finance Policy RAG Agent</a></h1>
+            <h1 class="featured-title"><a href="https://finance-rag-dashboard.streamlit.app" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Finance Policy RAG</a></h1>
             <p class="featured-desc">A RAG-powered dashboard for querying and interacting with finance policies efficiently.</p>
-            <p class="featured-collabs"><a href="https://github.com/toxicbishop/finance-policy-rag-agent" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+            <div class="featured-links">
+              <a href="https://finance-rag-dashboard.streamlit.app" target="_blank" rel="noopener noreferrer" class="featured-link-pill primary">Live Demo ↗</a>
+              <a href="https://github.com/toxicbishop/finance-policy-rag-agent" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
@@ -246,7 +466,10 @@
               <img src="/images/work-items/weather-cli-gif.gif" alt="Weather ASCII" />
             </div>
             <h1 class="featured-title"><a href="https://github.com/toxicbishop/Weather-ascii" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Weather ASCII</a></h1>
-            <p class="featured-desc">A terminal-based weather application that renders immersive ASCII animations of current weather conditions using real-time data from Open-Meteo.</p>
+            <p class="featured-desc">A terminal-based weather application rendering immersive ASCII animations using real-time data from Open-Meteo.</p>
+            <div class="featured-links">
+              <a href="https://github.com/toxicbishop/Weather-ascii" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
 
           <div class="featured-title-wrapper">
@@ -254,109 +477,195 @@
               <img src="/images/work-items/pokemon.png" alt="Poke Fetch" />
             </div>
             <h1 class="featured-title"><a href="https://github.com/toxicbishop/Poke-Fetch" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Poke Fetch</a></h1>
-            <p class="featured-desc">A modern, dual-interface Python application to fetch and display Pokémon data using the PokéAPI. Features a responsive GUI built with customtkinter and a fast CLI.</p>
+            <p class="featured-desc">Dual-interface Python application to fetch and display Pokémon data using PokéAPI with a customtkinter GUI and fast CLI.</p>
+            <div class="featured-links">
+              <a href="https://github.com/toxicbishop/Poke-Fetch" target="_blank" rel="noopener noreferrer" class="featured-link-pill">GitHub</a>
+            </div>
           </div>
         </div>
         <div class="featured-work-indicator"></div>
         <div class="featured-work-footer">
-          <p class="mn">Project Portfolio [ 11 ]</p>
+          <p class="mn">Featured [ 11 ] / Archive [ 20 ]</p>
           <p class="mn">///////////////////</p>
-          <p class="mn"><a href="#">View All Projects</a></p>
+          <p class="mn"><a href="./work.html">View All Projects →</a></p>
         </div>
       </section>
 
-      
-
-
-
-           <!-- home - services header -->
-           <section class="services-header">
-            <div class="services-header-content">
-              <div class="services-profile-icon">
-                <img
-                  src="/images/profile.png"
-                  alt="Pranav Arun's Portrait"
-                />
-              </div>
-              <p>Your Vision. My Expertise.</p>
-              <div class="services-header-title">
-                <h1>Full-stack development</h1>
-                <h1>& Design Solutions</h1>
-              </div>
-              <div class="services-header-arrow-icon">
-                <h1>&#8595;</h1>
-              </div>
+      <!-- home - skills / tech stack -->
+      <section class="skills-section" id="skills">
+        <div class="section-heading">
+          <h1>Tech Stack</h1>
+          <p class="mn">Tools, Languages &amp; Architecture</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">React.js</span>
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Three.js</span>
+              <span class="tech-tag">Bootstrap</span>
+              <span class="tech-tag">Material-UI</span>
+              <span class="tech-tag">React Native</span>
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Ionic</span>
             </div>
-          </section>
+          </div>
 
-
-
-
-
-
-
-
-
-          
-    
-          <!-- home - services/skills section -->
-          <section class="services">
-            <div class="service-card" id="service-card-1">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>Frontend Development </h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-1.jpg"
-                    alt="Front-End Development"
-                  />
-                </div>
-              </div>
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Go</span>
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">C</span>
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
             </div>
-            <div class="service-card" id="service-card-2">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>Backend Development</h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-2.jpg"
-                    alt="Backend Development"
-                  />
-                </div>
-              </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Backend</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express.js</span>
+              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">Next.js API</span>
+              <span class="tech-tag">NGINX</span>
+              <span class="tech-tag">Kafka / SSE</span>
             </div>
-            <div class="service-card" id="service-card-3">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>UI/UX Design</h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-3.jpg"
-                    alt="UI/UX Design"
-                  />
-                </div>
-              </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Cloud &amp; DevOps</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">AWS</span>
+              <span class="tech-tag">AWS Lambda</span>
+              <span class="tech-tag">Serverless</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Vercel</span>
+              <span class="tech-tag">Linux</span>
             </div>
-            <div class="service-card" id="service-card-4">
-              <div class="service-card-inner">
-                <div class="service-card-content">
-                  <h1>Web Applications</h1>
-                </div>
-                <div class="service-card-img">
-                  <img
-                    src="/images/services/service-4.jpg"
-                    alt="Web Applications"
-                  />
-                </div>
-              </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Databases</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">Supabase</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">Chroma DB</span>
             </div>
-          </section>
+          </div>
+
+          <div class="skill-card">
+            <h3>Tools &amp; AI/ML</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">Git</span>
+              <span class="tech-tag">GitHub</span>
+              <span class="tech-tag">Postman</span>
+              <span class="tech-tag">VS Code</span>
+              <span class="tech-tag">PyTorch</span>
+              <span class="tech-tag">TensorFlow</span>
+              <span class="tech-tag">RAG / LLMs</span>
+            </div>
+          </div>
+
+          <div class="skill-card highlight">
+            <h3>Architecture</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">System Design</span>
+              <span class="tech-tag">SaaS</span>
+              <span class="tech-tag">Pub/Sub</span>
+              <span class="tech-tag">Routing Slip</span>
+              <span class="tech-tag">Dead Letter Queues</span>
+            </div>
+          </div>
+
+          <div class="skill-card highlight">
+            <h3>Methodologies</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">Agile</span>
+              <span class="tech-tag">Scrum</span>
+              <span class="tech-tag">CI/CD</span>
+              <span class="tech-tag">TDD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- home - services header -->
+      <section class="services-header">
+        <div class="services-header-content">
+          <div class="services-profile-icon">
+            <img src="/images/profile.png" alt="Pranav Arun's Portrait" />
+          </div>
+          <p>Your Vision. My Expertise.</p>
+          <div class="services-header-title">
+            <h1>Full-stack development</h1>
+            <h1>&amp; Design Solutions</h1>
+          </div>
+          <div class="services-header-arrow-icon">
+            <h1>&#8595;</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- home - services section -->
+      <section class="services">
+        <div class="service-card" id="service-card-1">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>Frontend Development</h1>
+            </div>
+            <div class="service-card-img">
+              <img src="/images/services/service-1.jpg" alt="Front-End Development" />
+            </div>
+          </div>
+        </div>
+        <div class="service-card" id="service-card-2">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>Backend Development</h1>
+            </div>
+            <div class="service-card-img">
+              <img src="/images/services/service-2.jpg" alt="Backend Development" />
+            </div>
+          </div>
+        </div>
+        <div class="service-card" id="service-card-3">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>UI/UX Design</h1>
+            </div>
+            <div class="service-card-img">
+              <img src="/images/services/service-3.jpg" alt="UI/UX Design" />
+            </div>
+          </div>
+        </div>
+        <div class="service-card" id="service-card-4">
+          <div class="service-card-inner">
+            <div class="service-card-content">
+              <h1>Web Applications</h1>
+            </div>
+            <div class="service-card-img">
+              <img src="/images/services/service-4.jpg" alt="Web Applications" />
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- home - experience -->
-      <section class="experience-section">
+      <section class="experience-section" id="experience">
         <div class="experience-header">
           <h1>Work Experience</h1>
         </div>
@@ -364,6 +673,7 @@
           <div class="experience-item">
             <div class="experience-meta">
               <h3>Mar 2026 &mdash; May 2026</h3>
+              <p class="experience-role">Software Development Intern</p>
               <h2><a href="https://www.linkedin.com/company/cognifyz-techonologies" target="_blank" rel="noopener noreferrer">Cognifyz Technologies</a></h2>
             </div>
             <div class="experience-details">
@@ -374,13 +684,94 @@
           </div>
         </div>
       </section>
-      
 
+      <!-- home - hackathons & competitions -->
+      <section class="hackathons-section" id="hackathons">
+        <div class="section-heading">
+          <h1>Hackathons</h1>
+          <p class="mn">Competitions &amp; Rapid Builds</p>
+        </div>
+        <div class="hackathons-list">
+          <div class="hackathon-card">
+            <div class="hackathon-top">
+              <div>
+                <h3>ISRO Bharatiya Antariksh Hackathon 2026</h3>
+                <p class="hackathon-meta">Indian Space Research Organisation (ISRO) &bull; NRSC, Hyderabad &bull; 2026</p>
+              </div>
+              <span class="hackathon-badge">ISRO Hackathon</span>
+            </div>
+            <p class="ss">Hosted at National Remote Sensing Centre (NRSC), Hyderabad — ISRO's nodal centre for remote sensing and earth observation.</p>
+            <div class="experience-details">
+              <p>&rsaquo; <strong>Project Built:</strong> <a href="https://github.com/toxicbishop/VayuDrishti" target="_blank" rel="noopener noreferrer">VayuDrishti</a> &mdash; Satellite-derived Surface AQI estimation and TROPOMI HCHO hotspot detection &amp; attribution over India using INSAT-3D, Sentinel-5P, ERA5, and ML.</p>
+            </div>
+          </div>
 
-        <!-- home - contact cta -->
+          <div class="hackathon-card">
+            <div class="hackathon-top">
+              <div>
+                <h3>HIRE-4-THON (2026) National Level 24-Hour Hackathon</h3>
+                <p class="hackathon-meta">KSSEM, Bengaluru &bull; March 26–27, 2026</p>
+              </div>
+              <span class="hackathon-badge">24-Hour Hackathon</span>
+            </div>
+            <p class="ss">Organised by Dept. of AI &amp; DS (with CSE, CS&amp;BS, ECE) in collaboration with Dyashin &amp; DSEdify.</p>
+            <div class="experience-details">
+              <p>&rsaquo; <strong>Project Built:</strong> <a href="https://github.com/memer0/Neotic" target="_blank" rel="noopener noreferrer">Neotic</a> &mdash; AI reasoning platform visualizing Chain-of-Thought steps as a dynamic Directed Acyclic Graph (DAG).</p>
+              <p>&rsaquo; <strong>Team Neotic:</strong> Built with <a href="https://github.com/memer0" target="_blank" rel="noopener noreferrer">Aryan</a> and <a href="https://github.com/abhintr2006" target="_blank" rel="noopener noreferrer">G Pavan Kumar</a></p>
+            </div>
+          </div>
+
+          <div class="hackathon-card">
+            <div class="hackathon-top">
+              <div>
+                <h3>Electrohack 3.0 National Level Hackathon</h3>
+                <p class="hackathon-meta">K.S. Institute of Technology (KSIT) &bull; March 14, 2026</p>
+              </div>
+              <span class="hackathon-badge">Electrohack 3.0</span>
+            </div>
+            <p class="ss">National Level Hardware and Software Hackathon.</p>
+            <div class="experience-details">
+              <p>&rsaquo; <strong>Project Built:</strong> <a href="https://github.com/toxicbishop/TradeLab" target="_blank" rel="noopener noreferrer">Trade Lab</a> &mdash; Real-time virtual stock market simulator and analysis platform built with Next.js, Prisma, Firebase, and Gemini AI.</p>
+              <p>&rsaquo; <strong>Team:</strong> Built with <a href="https://github.com/mit0506" target="_blank" rel="noopener noreferrer">Mithil</a> and <a href="https://github.com/supr1795" target="_blank" rel="noopener noreferrer">Supreeth</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- home - certifications -->
+      <section class="certifications-section" id="certifications">
+        <div class="section-heading">
+          <h1>Certifications</h1>
+          <p class="mn">Cloud &amp; AI Credentials</p>
+        </div>
+        <div class="certs-grid">
+          <div class="cert-card yellow">
+            <span class="cert-pill">AWS Cloud</span>
+            <h3>AWS Certified AI Practitioner</h3>
+            <p class="cert-issuer">Amazon Web Services</p>
+          </div>
+          <div class="cert-card">
+            <span class="cert-pill">AWS Cloud</span>
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p class="cert-issuer">Amazon Web Services</p>
+          </div>
+          <div class="cert-card">
+            <span class="cert-pill">AWS Cloud</span>
+            <h3>AWS Educate – Getting Started with Networking</h3>
+            <p class="cert-issuer">Amazon Web Services</p>
+          </div>
+          <div class="cert-card yellow">
+            <span class="cert-pill">AWS Cloud</span>
+            <h3>AWS Educate – Serverless Computing</h3>
+            <p class="cert-issuer">Amazon Web Services</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- home - contact cta -->
       <section class="contact-cta">
         <div class="contact-button">
-          <a href="./contact.html"></a>
+          <a href="./contact.html" aria-label="Go to Contact Page"></a>
           <div class="contact-text-small">
             <p>Let's build something amazing together</p>
           </div>
@@ -388,62 +779,58 @@
         </div>
       </section>
 
-<!-- home - footer -->
-<footer>
-    <div class="footer-container">
-      <div class="footer-symbols footer-symbols-1">
-        <img src="/images/global/s6.png" alt="" />
-        <img src="/images/global/s6.png" alt="" />
-      </div>
-      <div class="footer-symbols footer-symbols-2">
-        <img src="/images/global/s6.png" alt="" />
-        <img src="/images/global/s6.png" alt="" />
-      </div>
-      <div class="footer-header">
-        <h1>Pranav Arun</h1>
-      </div>
-      <div class="footer-row">
-        <div class="footer-col">
-          <p>Explore</p>
-          <p><a href="./">Home</a></p>
-          <p><a href="./contact.html">Contact</a></p>
+      <!-- home - footer -->
+      <footer>
+        <div class="footer-container">
+          <div class="footer-symbols footer-symbols-1">
+            <img src="/images/global/s6.png" alt="" class="theme-only-light" />
+            <img src="/images/global/s6-dark.png" alt="" class="theme-only-dark" />
+            <img src="/images/global/s6.png" alt="" class="theme-only-light" />
+            <img src="/images/global/s6-dark.png" alt="" class="theme-only-dark" />
+          </div>
+          <div class="footer-symbols footer-symbols-2">
+            <img src="/images/global/s6.png" alt="" class="theme-only-light" />
+            <img src="/images/global/s6-dark.png" alt="" class="theme-only-dark" />
+            <img src="/images/global/s6.png" alt="" class="theme-only-light" />
+            <img src="/images/global/s6-dark.png" alt="" class="theme-only-dark" />
+          </div>
+          <div class="footer-header">
+            <h1>Pranav Arun</h1>
+          </div>
+          <div class="footer-row">
+            <div class="footer-col">
+              <p>Explore</p>
+              <p><a href="./">Home</a></p>
+              <p><a href="./work.html">Work</a></p>
+              <p><a href="./contact.html">Contact</a></p>
+              <p><a href="./assets/Pranav-Arun-Resume.pdf" download="Pranav-Arun-Resume.pdf">Resume ↓</a></p>
+            </div>
+            <div class="footer-col">
+              <p>Social</p>
+              <p><a href="https://github.com/toxicbishop" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+              <p><a href="https://gitlab.com/toxicbishop" target="_blank" rel="noopener noreferrer">GitLab</a></p>
+              <p><a href="https://www.linkedin.com/in/pranav-arun" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+              <p><a href="https://x.com/Pranav63076884" target="_blank" rel="noopener noreferrer">X (Twitter)</a></p>
+            </div>
+            <div class="footer-col">
+              <p>Connect</p>
+              <p><a href="https://www.instagram.com/toxicbishop_" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+              <p><a href="https://discordapp.com/users/701732138269016064" target="_blank" rel="noopener noreferrer">Discord</a></p>
+              <p><a href="https://www.paypal.com/paypalme/toxicbishop" target="_blank" rel="noopener noreferrer">PayPal</a></p>
+              <p><a href="mailto:pranavarun19@gmail.com">pranavarun19@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="copyright-info">
+            <p class="mn">© Pranav Arun // 2026</p>
+            <p class="mn"><a href="./work.html">All Projects</a></p>
+          </div>
+          <div class="explosion-container"></div>
         </div>
-        <div class="footer-col">
-          <p>Social
-          </p>
-          <p><a href="https://www.instagram.com/toxicbishop_" target="_blank" rel="noopener noreferrer">Instagram</a></p>
-          <p><a href="https://www.linkedin.com/in/pranav-arun" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-        </div>
-        <div class="footer-col">
-          <p>Connect</p>
-          <p>
-            <a href="https://www.linkedin.com/in/pranav-arun" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </p>
-          <p>
-            <a href="https://github.com/toxicbishop" target="_blank" rel="noopener noreferrer"
-              >Github</a
-            >
-          </p>
-          <p>
-            <a href="https://www.instagram.com/toxicbishop_" target="_blank" rel="noopener noreferrer"
-              >Instagram</a
-            >
-          </p>
-        </div>
-
-        
-      </div>
-      <div class="copyright-info">
-        <p class="mn">© - Pranav Arun // 2026</p>
-        <p class="mn"></p>
-      </div>
-      <div class="explosion-container"></div>
+      </footer>
     </div>
-  </footer>
 
-
-
-    </div>
+    <script type="module" src="/js/theme.js"></script>
+    <script type="module" src="/js/easter-egg.js"></script>
     <script type="module" src="/js/transition.js"></script>
     <script type="module" src="/js/lenis-scroll.js"></script>
     <script type="module" src="/js/menu.js"></script>
@@ -452,7 +839,5 @@
     <script type="module" src="/js/services.js"></script>
     <script type="module" src="/js/footer.js"></script>
     <script type="module" src="/js/about.js"></script>
-    
-    
   </body>
 </html>

@@ -1,59 +1,44 @@
 // transition.js
 
-// Import GSAP library for animations
 import gsap from "gsap";
 
-// Wait for DOM to fully load before executing
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("DOM loaded");
-
-  // Trigger initial reveal transition on page load
   revealTransition();
 
-  // Reveal Transition: Animates overlay scaling down to reveal page
   function revealTransition() {
     return new Promise((resolve) => {
-      // Set initial state: overlay covers screen (scaleY: 1, starts from top)
       gsap.set(".transition-overlay", { scaleY: 1, transformOrigin: "top" });
-      // Animate overlay to scaleY: 0 (disappears) over 0.6s with stagger
       gsap.to(".transition-overlay", {
-        scaleY: 0, // Shrink overlay vertically
-        duration: 0.6, // Animation duration
-        stagger: -0.1, // Negative stagger for overlapping animations
-        ease: "power2.inOut", // Smooth easing function
-        onComplete: resolve, // Resolve promise when animation completes
+        scaleY: 0,
+        duration: 0.6,
+        stagger: -0.1,
+        ease: "power2.inOut",
+        onComplete: resolve,
       });
     });
   }
 
-  // Animate Transition: Animates overlay scaling up to cover page
   function animateTransition() {
     return new Promise((resolve) => {
-      // Set initial state: overlay hidden (scaleY: 0, starts from bottom)
       gsap.set(".transition-overlay", { scaleY: 0, transformOrigin: "bottom" });
-      // Animate overlay to scaleY: 1 (covers screen) over 0.6s with stagger
       gsap.to(".transition-overlay", {
-        scaleY: 1, // Expand overlay vertically
-        duration: 0.6, // Animation duration
-        stagger: 0.1, // Positive stagger for sequential animations
-        ease: "power2.inOut", // Smooth easing function
-        onComplete: resolve, // Resolve promise when animation completes
+        scaleY: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power2.inOut",
+        onComplete: resolve,
       });
     });
   }
 
-  // Close mobile menu if open
   function closeMenuIfOpen() {
     const menuToggleBtn = document.querySelector(".menu-toggle-btn");
-    // If menu button exists and has "menu-open" class, trigger click to close
     if (menuToggleBtn && menuToggleBtn.classList.contains("menu-open")) {
       menuToggleBtn.click();
     }
   }
 
-  // Check if link points to the current page
   function isSamePage(href) {
-    // Handle empty or invalid links
     if (!href || href === "#" || href === "") return true;
 
     const base = import.meta.env.BASE_URL;
@@ -74,38 +59,58 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // Add click event listeners to all <a> tags
   document.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", (event) => {
-      const href = link.getAttribute("href"); // Get link's href
+      const href = link.getAttribute("href");
+      const target = link.getAttribute("target");
 
-      console.log("Link clicked:", href);
-      console.log("Current path:", window.location.pathname);
-
-      // Allow default behavior for external links, mailto, or tel links
+      // Allow external links, downloads, new tabs, mailto, tel, and in-page hash anchors
       if (
-        href &&
-        (href.startsWith("http") ||
-          href.startsWith("mailto:") ||
-          href.startsWith("tel:"))
+        !href ||
+        target === "_blank" ||
+        link.hasAttribute("download") ||
+        href.startsWith("http") ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        href.endsWith(".pdf")
       ) {
-        console.log("External link - allowing default");
         return;
       }
 
-      // Prevent navigation for same-page links and close menu
-      if (isSamePage(href)) {
-        console.log("Same page detected - preventing navigation");
-        event.preventDefault();
+      if (href.startsWith("#")) {
+        const targetEl = href.length > 1 ? document.querySelector(href) : null;
+        if (targetEl) {
+          event.preventDefault();
+          closeMenuIfOpen();
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: "smooth" });
+          }, 80);
+          return;
+        }
         closeMenuIfOpen();
         return;
       }
 
-      // Perform transition for different page links
-      console.log("Different page - doing transition");
-      event.preventDefault(); // Prevent immediate navigation
+      if (isSamePage(href)) {
+        const targetUrl = new URL(href, window.location.href);
+        closeMenuIfOpen();
+        if (targetUrl.hash) {
+          const targetEl = document.querySelector(targetUrl.hash);
+          if (targetEl) {
+            event.preventDefault();
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: "smooth" });
+            }, 80);
+            return;
+          }
+        }
+        event.preventDefault();
+        return;
+      }
+
+      event.preventDefault();
       animateTransition().then(() => {
-        window.location.href = href; // Navigate after transition
+        window.location.href = href;
       });
     });
   });

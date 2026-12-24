@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://toxicbishop.github.io/Portfolio-4/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://toxicbishop.github.io/Portfolio-4/images/og-portfolio.png</image:loc>
+      <image:title>Pranav Arun — Full-Stack, Backend &amp; AI/ML Portfolio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://toxicbishop.github.io/Portfolio-4/work.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://toxicbishop.github.io/Portfolio-4/contact.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

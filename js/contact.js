@@ -1,27 +1,27 @@
 // contact.js
 
-// Wait for DOM to fully load before executing
+// Optional: set a Formspree / FormSubmit endpoint URL (e.g. "https://formspree.io/f/your-id")
+// or set data-endpoint on #contactForm to send directly without opening an email client.
+const DEFAULT_FORM_ENDPOINT = "";
+const RECIPIENT_EMAIL = "pranavarun19@gmail.com";
+
 document.addEventListener("DOMContentLoaded", () => {
-  // Check if current page is the contact page; exit if not
   const isContactPage = document.querySelector(".page.contact-page");
   if (!isContactPage) return;
 
-  // Select trail container for mouse-driven image trail
   const container = document.querySelector(".trail-container");
-  let isDesktop = window.innerWidth > 1000; // Check if screen is desktop (> 1000px)
-  let animationId = null; // Store animation frame ID
-  let mouseMoveListener = null; // Store mousemove event listener
+  let isDesktop = window.innerWidth > 1000;
+  let animationId = null;
+  let mouseMoveListener = null;
 
-  // Configuration for image trail behavior
   const config = {
-    imageCount: 8, // Number of images in trail
-    imageLifespan: 800, // Time before image removal (ms)
-    removalDelay: 60, // Delay between removals (ms)
-    mouseThreshold: 80, // Minimum mouse movement distance to create image
-    inDuration: 600, // Animation duration for image appearance (ms)
-    outDuration: 800, // Animation duration for image removal (ms)
-    inEasing: "cubic-bezier(.07,.5,.5,1)", // Easing for image appearance
-    outEasing: "cubic-bezier(.87, 0, .13, 1)", // Easing for image removal
+    imageLifespan: 800,
+    removalDelay: 60,
+    mouseThreshold: 80,
+    inDuration: 600,
+    outDuration: 800,
+    inEasing: "cubic-bezier(.07,.5,.5,1)",
+    outEasing: "cubic-bezier(.87, 0, .13, 1)",
   };
 
   const base = import.meta.env.BASE_URL;
@@ -35,85 +35,76 @@ document.addEventListener("DOMContentLoaded", () => {
     `${base}images/work-items/Dsa-Study-Hub-Homepage.png`,
     `${base}images/work-items/CRYPTVAULT.png`,
     `${base}images/work-items/voting-system.gif`,
-    `${base}images/work-items/costoflivingbenagluru.png`
+    `${base}images/work-items/costoflivingbenagluru.png`,
+    `${base}images/work-items/SMS-Pro.png`,
+    `${base}images/work-items/Music-Player-Photo.png`,
+    `${base}images/work-items/slot-machine.png`,
   ];
-  config.imageCount = images.length;
-  const trail = []; // Store active trail images
+  const trail = [];
 
-  // Track mouse position and state
-  let mouseX = 0,
-    mouseY = 0,
-    lastMouseX = 0,
-    lastMouseY = 0;
-  let isCursorInContainer = false; // Check if cursor is in trail container
-  let lastRemovalTime = 0; // Track last image removal time
+  let mouseX = 0;
+  let mouseY = 0;
+  let lastMouseX = 0;
+  let lastMouseY = 0;
+  let lastRemovalTime = 0;
 
-  // Create floating elements for background animation
   const createFloatingElements = () => {
     const floatingContainer = document.querySelector(".floating-elements");
-    if (!floatingContainer) return; // Exit if container not found
+    if (!floatingContainer) return;
     for (let i = 0; i < 12; i++) {
       const element = document.createElement("div");
-      element.className = "floating-element"; // Add class for styling
-      element.style.left = Math.random() * 100 + "%"; // Random horizontal position
-      element.style.animationDelay = Math.random() * 8 + "s"; // Random delay (0-8s)
-      element.style.animationDuration = 8 + Math.random() * 4 + "s"; // Duration (8-12s)
-      floatingContainer.appendChild(element); // Add to container
+      element.className = "floating-element";
+      element.style.left = Math.random() * 100 + "%";
+      element.style.animationDelay = Math.random() * 8 + "s";
+      element.style.animationDuration = 8 + Math.random() * 4 + "s";
+      floatingContainer.appendChild(element);
     }
   };
 
-  // Check if mouse is within trail container
   const isInContainer = (x, y) => {
+    if (!container) return false;
     const rect = container.getBoundingClientRect();
     return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
   };
 
-  // Check if mouse has moved enough to create a new image
   const hasMovedEnough = () => {
-    const distance = Math.sqrt(
-      Math.pow(mouseX - lastMouseX, 2) + Math.pow(mouseY - lastMouseY, 2)
-    );
-    return distance > config.mouseThreshold; // Compare with threshold
+    const distance = Math.hypot(mouseX - lastMouseX, mouseY - lastMouseY);
+    return distance > config.mouseThreshold;
   };
 
-  // Create a new trail image at mouse position
   const createImage = () => {
+    if (!container) return;
     const img = document.createElement("img");
-    img.classList.add("trail-img"); // Add class for styling
-    const randomIndex = Math.floor(Math.random() * images.length); // Random image
-    const rotation = (Math.random() - 0.5) * 40; // Random rotation (-20 to 20 deg)
-    img.src = images[randomIndex]; // Set image source
+    img.classList.add("trail-img");
+    const randomIndex = Math.floor(Math.random() * images.length);
+    const rotation = (Math.random() - 0.5) * 40;
+    img.src = images[randomIndex];
+    img.alt = "";
     const rect = container.getBoundingClientRect();
-    const relativeX = mouseX - rect.left; // Mouse X relative to container
-    const relativeY = mouseY - rect.top; // Mouse Y relative to container
-    img.style.left = `${relativeX}px`; // Position at mouse X
-    img.style.top = `${relativeY}px`; // Position at mouse Y
-    img.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(0)`; // Start scaled down
-    img.style.transition = `transform ${config.inDuration}ms ${config.inEasing}`; // Animation for appearance
-    container.appendChild(img); // Add to container
-    // Animate to full scale
+    img.style.left = `${mouseX - rect.left}px`;
+    img.style.top = `${mouseY - rect.top}px`;
+    img.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(0)`;
+    img.style.transition = `transform ${config.inDuration}ms ${config.inEasing}`;
+    container.appendChild(img);
     setTimeout(() => {
       img.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(1)`;
     }, 10);
-    // Add to trail array
     trail.push({
       element: img,
-      rotation: rotation,
+      rotation,
       removeTime: Date.now() + config.imageLifespan,
     });
   };
 
-  // Remove oldest image if lifespan exceeded
   const removeOldImages = () => {
     const now = Date.now();
-    if (now - lastRemovalTime < config.removalDelay || trail.length === 0) return; // Skip if too soon or no images
+    if (now - lastRemovalTime < config.removalDelay || trail.length === 0) return;
     const oldestImage = trail[0];
     if (now >= oldestImage.removeTime) {
-      const imgToRemove = trail.shift(); // Remove oldest image
-      imgToRemove.element.style.transition = `transform ${config.outDuration}ms ${config.outEasing}`; // Animation for removal
-      imgToRemove.element.style.transform = `translate(-50%, -50%) rotate(${imgToRemove.rotation}deg) scale(0)`; // Scale down
-      lastRemovalTime = now; // Update last removal time
-      // Remove from DOM after animation
+      const imgToRemove = trail.shift();
+      imgToRemove.element.style.transition = `transform ${config.outDuration}ms ${config.outEasing}`;
+      imgToRemove.element.style.transform = `translate(-50%, -50%) rotate(${imgToRemove.rotation}deg) scale(0)`;
+      lastRemovalTime = now;
       setTimeout(() => {
         if (imgToRemove.element.parentNode) {
           imgToRemove.element.parentNode.removeChild(imgToRemove.element);
@@ -122,99 +113,198 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Start mouse trail animation
   const startAnimation = () => {
-    if (!isDesktop) return; // Exit if not desktop
+    if (!isDesktop || !container) return;
     mouseMoveListener = (e) => {
-      mouseX = e.clientX; // Update mouse X
-      mouseY = e.clientY; // Update mouse Y
-      isCursorInContainer = isInContainer(mouseX, mouseY); // Check if in container
-      if (isCursorInContainer && hasMovedEnough()) {
-        lastMouseX = mouseX; // Update last mouse position
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (isInContainer(mouseX, mouseY) && hasMovedEnough()) {
+        lastMouseX = mouseX;
         lastMouseY = mouseY;
-        createImage(); // Create new image
+        createImage();
       }
     };
-    document.addEventListener("mousemove", mouseMoveListener); // Add mousemove listener
+    document.addEventListener("mousemove", mouseMoveListener);
     const animate = () => {
-      removeOldImages(); // Remove old images
-      animationId = requestAnimationFrame(animate); // Continue animation
+      removeOldImages();
+      animationId = requestAnimationFrame(animate);
     };
-    animate(); // Start animation loop
+    animate();
   };
 
-  // Stop mouse trail animation
   const stopAnimation = () => {
     if (mouseMoveListener) {
-      document.removeEventListener("mousemove", mouseMoveListener); // Remove listener
+      document.removeEventListener("mousemove", mouseMoveListener);
       mouseMoveListener = null;
     }
     if (animationId) {
-      cancelAnimationFrame(animationId); // Stop animation loop
+      cancelAnimationFrame(animationId);
       animationId = null;
     }
     trail.forEach((item) => {
       if (item.element.parentNode) {
-        item.element.parentNode.removeChild(item.element); // Clear all images
+        item.element.parentNode.removeChild(item.element);
       }
     });
-    trail.length = 0; // Reset trail array
+    trail.length = 0;
   };
 
-  // Handle window resize to toggle animation
   const handleResize = () => {
     const wasDesktop = isDesktop;
-    isDesktop = window.innerWidth > 1000; // Update desktop state
+    isDesktop = window.innerWidth > 1000;
     if (isDesktop && !wasDesktop) {
-      startAnimation(); // Start animation on desktop
+      startAnimation();
     } else if (!isDesktop && wasDesktop) {
-      stopAnimation(); // Stop animation on mobile
+      stopAnimation();
     }
   };
 
-  // Handle form submission with feedback
-  const handleFormSubmit = (e) => {
-    e.preventDefault(); // Prevent default form submission
-    const form = e.target;
-    const submitBtn = form.querySelector(".submit-btn"); // Submit button
-    const successMessage = document.getElementById("successMessage"); // Success message element
-    submitBtn.style.transform = "translateY(-1px)"; // Slight button press effect
-    submitBtn.textContent = "Sending..."; // Update button text
-    submitBtn.disabled = true; // Disable button
-    setTimeout(() => {
-      form.reset(); // Reset form
-      submitBtn.textContent = "Send Message"; // Restore button text
-      submitBtn.disabled = false; // Enable button
-      submitBtn.style.transform = ""; // Reset button style
-      successMessage.classList.add("show"); // Show success message
-      setTimeout(() => {
-        successMessage.classList.remove("show"); // Hide after 5s
-      }, 5000);
-    }, 1500); // Simulate form submission delay
+  const showStatus = (el, text, isError = false) => {
+    if (!el) return;
+    el.textContent = "";
+    const p = document.createElement("p");
+    p.textContent = text;
+    el.appendChild(p);
+    el.classList.toggle("is-error", isError);
+    el.classList.add("show");
   };
 
-  // Enhance form inputs with focus/blur animations
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector(".submit-btn");
+    const statusBox = document.getElementById("successMessage");
+    const endpoint = form.dataset.endpoint?.trim() || DEFAULT_FORM_ENDPOINT;
+
+    const firstName = form.firstName.value.trim();
+    const lastName = form.lastName.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const projectType = form.projectType.value.trim();
+    const message = form.message.value.trim();
+
+    if (!firstName || !lastName || !email || !projectType || !message) {
+      showStatus(statusBox, "Please fill out all required fields.", true);
+      return;
+    }
+
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
+    // Mode 1: Direct endpoint submission (e.g. Formspree / FormSubmit)
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: `${firstName} ${lastName}`,
+            email,
+            phone,
+            projectType,
+            message,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        showStatus(
+          statusBox,
+          "Thanks! Your message was sent successfully. I'll get back to you soon."
+        );
+      } catch {
+        showStatus(
+          statusBox,
+          `Couldn't send right now. Please email me directly at ${RECIPIENT_EMAIL}.`,
+          true
+        );
+      } finally {
+        submitBtn.textContent = "Send Message";
+        submitBtn.disabled = false;
+      }
+      return;
+    }
+
+    // Mode 2: Zero-backend mailto composer so submissions genuinely reach inbox
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry [${projectType}] — ${firstName} ${lastName}`
+    );
+    const bodyLines = [
+      `Name: ${firstName} ${lastName}`,
+      `Email: ${email}`,
+      phone ? `Phone: ${phone}` : null,
+      `Project Type: ${projectType}`,
+      "",
+      message,
+    ].filter((line) => line !== null);
+    const mailtoHref = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${encodeURIComponent(
+      bodyLines.join("\n")
+    )}`;
+
+    window.location.href = mailtoHref;
+
+    if (statusBox) {
+      statusBox.classList.remove("is-error");
+      statusBox.innerHTML = "";
+      const p = document.createElement("p");
+      p.textContent =
+        "Your email client should open with this draft ready to send. ";
+      const link = document.createElement("a");
+      link.href = mailtoHref;
+      link.textContent = "Click here if it didn't open";
+      link.style.textDecoration = "underline";
+      link.style.fontWeight = "700";
+      p.appendChild(link);
+      statusBox.appendChild(p);
+      statusBox.classList.add("show");
+    }
+
+    submitBtn.textContent = "Send Message";
+    submitBtn.disabled = false;
+  };
+
+  // One-click copy email helper
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(RECIPIENT_EMAIL);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {
+        window.prompt("Copy email address:", RECIPIENT_EMAIL);
+      }
+    });
+  }
+
   const enhanceFormInputs = () => {
-    const inputs = document.querySelectorAll(".form-group input, .form-group textarea, .form-group select");
+    const inputs = document.querySelectorAll(
+      ".form-group input, .form-group textarea, .form-group select"
+    );
     inputs.forEach((input) => {
       input.addEventListener("focus", () => {
-        input.parentElement.style.transform = "translateY(-2px)"; // Lift parent on focus
+        input.parentElement.style.transform = "translateY(-2px)";
       });
       input.addEventListener("blur", () => {
-        input.parentElement.style.transform = ""; // Reset on blur
+        input.parentElement.style.transform = "";
       });
     });
   };
 
-  // Add event listeners and initialize
-  window.addEventListener("resize", handleResize); // Handle resize
-  createFloatingElements(); // Create background floating elements
-  enhanceFormInputs(); // Enhance form inputs
+  window.addEventListener("resize", handleResize);
+  createFloatingElements();
+  enhanceFormInputs();
+
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
-    contactForm.addEventListener("submit", handleFormSubmit); // Add form submit handler
+    contactForm.addEventListener("submit", handleFormSubmit);
   }
   if (isDesktop) {
-    startAnimation(); // Start animation on desktop
+    startAnimation();
   }
 });

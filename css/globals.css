@@ -2,10 +2,55 @@
     --bg: #edf1e8;
     --bg2: #d7dbd2;
     --fg: #141414;
+    --border: #141414;
     --accent1: #ed6a5a;
     --accent2: #f4f1bb;
     --accent3: #9bc1bc;
     --accent4: #5d576b;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #141414;
+    --bg2: #222222;
+    --fg: #edf1e8;
+    --border: #edf1e8;
+    --accent1: #ed6a5a;
+    --accent2: #f4f1bb;
+    --accent3: #9bc1bc;
+    --accent4: #8d869e;
+  }
+
+  html[data-theme="dark"] .contact-cta .contact-button {
+    color: #141414;
+    border-color: var(--fg);
+    box-shadow: 10px 10px 0px 5px var(--fg);
+  }
+
+  html[data-theme="dark"] .services #service-card-1 .service-card-inner,
+  html[data-theme="dark"] .services #service-card-2 .service-card-inner,
+  html[data-theme="dark"] .services #service-card-3 .service-card-inner {
+    color: #141414;
+  }
+
+  html[data-theme="dark"] .featured-work .featured-work-footer a,
+  html[data-theme="dark"] .featured-work .featured-title a {
+    color: var(--fg);
+  }
+
+  html[data-theme="dark"] .experience-meta {
+    border-bottom-color: rgba(237, 241, 232, 0.2);
+  }
+
+  .theme-only-dark {
+    display: none;
+  }
+
+  html[data-theme="dark"] .theme-only-light {
+    display: none;
+  }
+
+  html[data-theme="dark"] .theme-only-dark {
+    display: inline-block;
   }
   
   * {

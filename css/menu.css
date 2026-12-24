@@ -38,9 +38,35 @@ nav {
   }
   
   nav .logo,
-  nav .menu-toggle-btn {
+  nav .menu-toggle-btn,
+  nav .theme-toggle-btn {
     border-radius: 0.4em;
     cursor: pointer;
+  }
+
+  nav .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+  }
+
+  nav .theme-toggle-btn {
+    padding: 0.6em 0.75em;
+    background-color: var(--bg2);
+    color: var(--fg);
+    border: 2px solid var(--fg);
+    font-family: "supply-mono";
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.125;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  nav .theme-toggle-btn:hover {
+    background-color: var(--fg);
+    color: var(--bg);
+    transform: translateY(-1px);
   }
   
   nav .menu-toggle-btn-wrapper {
@@ -68,15 +94,31 @@ nav {
   
   .nav-overlay .nav-items {
     position: absolute;
-    top: 47.5%;
+    top: 46%;
     left: 50%;
     transform: translate(-50%, -50%);
+    width: min(92vw, 760px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1em;
+    gap: 0.9em;
   }
-  
+
+  .nav-overlay .nav-items-primary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75em;
+  }
+
+  .nav-overlay .nav-items-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55em;
+    margin-top: 0.5em;
+  }
+
   .nav-overlay .nav-items .nav-item {
     position: relative;
     transform: translateY(100%);
@@ -84,24 +126,45 @@ nav {
     opacity: 0;
     border-radius: 0.5em;
     background-color: var(--bg);
+    border: 2px solid var(--fg);
+    box-shadow: 3px 3px 0px var(--fg);
+    transition: transform 0.15s ease, background-color 0.15s ease;
   }
-  
+
   .nav-overlay .nav-items .nav-item p {
     font-size: 2rem;
     user-select: none;
   }
-  
+
+  .nav-overlay .nav-items-secondary .nav-item p {
+    font-size: 0.85rem;
+    font-family: "supply-mono";
+    text-transform: uppercase;
+  }
+
+  .nav-overlay .nav-items-secondary .nav-item p a {
+    padding: 0.5em 0.9em;
+  }
+
   .nav-overlay .nav-items .nav-item.active {
     background-color: var(--fg);
   }
-  
+
   .nav-overlay .nav-items .nav-item.active p a {
     color: var(--bg);
   }
-  
+
   .nav-overlay .nav-items .nav-item p a {
     display: block;
-    padding: 0.5em 0.5em 0.3em 0.5em;
+    padding: 0.45em 0.75em 0.35em 0.75em;
+  }
+
+  .nav-overlay .nav-items .nav-item:hover:not(.active) {
+    background-color: var(--accent2);
+  }
+
+  .nav-overlay .nav-items .nav-item:hover:not(.active) p a {
+    color: #141414;
   }
   
   .nav-overlay .nav-footer {
@@ -150,6 +213,7 @@ nav {
     transform: translateY(100%);
     opacity: 0;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.75em;
   }
@@ -167,14 +231,25 @@ nav {
   }
   
   @media (max-width: 1000px) {
+    .nav-overlay .nav-items {
+      top: 42%;
+      gap: 0.65em;
+    }
+
     .nav-overlay .nav-items .nav-item p {
       font-size: 1.5rem;
     }
-  
+
+    .nav-overlay .nav-items-secondary .nav-item p {
+      font-size: 0.72rem;
+    }
+
     .nav-overlay .nav-footer {
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 0.75em;
+      padding: 1.25em;
     }
   
     .nav-overlay .nav-footer-item:nth-child(1) .nav-footer-item-header {

@@ -1,9 +1,8 @@
 {
   "name": "toxicbishop-portfolio",
   "version": "1.0.0",
-  "description": "Portfolio website for toxicbishop",
+  "description": "Portfolio website for Pranav Arun (toxicbishop)",
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,10 +11,14 @@
   },
   "keywords": [
     "portfolio",
-    "react",
+    "html",
+    "css",
+    "javascript",
+    "gsap",
+    "lenis",
     "vite"
   ],
-  "author": "toxicbishop",
+  "author": "Pranav Arun",
   "license": "MIT",
   "dependencies": {
     "gsap": "^3.15.1",

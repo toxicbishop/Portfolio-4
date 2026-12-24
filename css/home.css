@@ -75,14 +75,16 @@
   
   .featured-work .featured-titles {
     position: relative;
-    width: 500vw;
+    width: max-content;
     height: 100vh;
     display: flex;
     will-change: transform;
   }
-  
+
   .featured-work .featured-title-wrapper {
-    flex: 1;
+    flex: 0 0 100vw;
+    width: 100vw;
+    padding: 0 6em;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -311,6 +313,12 @@
       flex-direction: column;
       gap: 2em;
     }
+
+    .featured-work .featured-title-wrapper {
+      flex: 0 0 auto;
+      width: 100%;
+      padding: 0 1.5em;
+    }
   
     .services-header {
       height: max-content;
@@ -435,6 +443,15 @@
     text-decoration: underline;
 }
 
+.experience-role {
+    font-family: "supply-mono";
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent1);
+    font-weight: 700;
+}
+
 .experience-details {
     display: flex;
     flex-direction: column;
@@ -446,16 +463,435 @@
     line-height: 1.5;
 }
 
+.experience-details a {
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* hero & about actions */
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85em;
+    margin-top: 0.5em;
+}
+
+.action-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.65em 1.2em;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background-color: var(--accent2);
+    color: #141414;
+    font-family: "supply-mono";
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0px var(--fg);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.action-pill:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--fg);
+}
+
+.action-pill.secondary {
+    background-color: var(--accent3);
+}
+
+.featured-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+    margin-top: 1em;
+}
+
+.featured-link-pill {
+    padding: 0.45em 1em;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background-color: var(--bg2);
+    color: var(--fg);
+    font-family: "supply-mono";
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px var(--fg);
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.featured-link-pill:hover {
+    background-color: var(--accent1);
+    color: #141414;
+    transform: translate(-1px, -1px);
+}
+
+.featured-link-pill.primary {
+    background-color: var(--accent2);
+    color: #141414;
+}
+
+/* skills & tech stack section */
+.skills-section,
+.edu-lang-section,
+.hackathons-section,
+.certifications-section {
+    position: relative;
+    width: 100vw;
+    padding: 6em 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 3.5em;
+}
+
+.section-heading h1 {
+    font-size: 5vw;
+    text-transform: uppercase;
+}
+
+.section-heading p.mn {
+    margin-top: 0.75em;
+    opacity: 0.7;
+}
+
+.skills-grid {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5em;
+}
+
+.skill-card {
+    background-color: var(--bg2);
+    border: 2px solid var(--fg);
+    border-radius: 1.25em;
+    padding: 1.5em;
+    box-shadow: 5px 5px 0px var(--fg);
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    transition: transform 0.2s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+}
+
+.skill-card.highlight {
+    background-color: var(--accent2);
+    color: #141414;
+}
+
+.skill-card.highlight .tech-tag {
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+.skill-card h3 {
+    font-size: 1.75rem;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.tech-tag {
+    display: inline-block;
+    padding: 0.35em 0.7em;
+    border: 1.5px solid var(--fg);
+    border-radius: 0.5em;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "supply-mono";
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* education & spoken languages */
+.edu-lang-grid {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2em;
+    align-items: start;
+}
+
+.edu-col,
+.lang-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+
+.edu-col h2,
+.lang-col h2 {
+    font-size: 3rem;
+}
+
+.edu-card,
+.lang-card {
+    background-color: var(--bg2);
+    border: 2px solid var(--fg);
+    border-radius: 1.25em;
+    padding: 1.75em;
+    box-shadow: 5px 5px 0px var(--fg);
+}
+
+.edu-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1em;
+    margin-bottom: 0.75em;
+}
+
+.edu-card h3 {
+    font-size: 1.6rem;
+    line-height: 1.05;
+}
+
+.edu-badge {
+    flex-shrink: 0;
+    padding: 0.35em 0.75em;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background-color: var(--accent1);
+    color: #141414;
+    font-family: "supply-mono";
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.edu-school {
+    font-size: 1.15rem;
+    margin-bottom: 0.35em;
+}
+
+.edu-location {
+    font-family: "supply-mono";
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 0.75em;
+}
+
+.edu-points {
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    font-family: "formula-narrow";
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9em 0;
+    border-bottom: 1.5px solid rgba(20, 20, 20, 0.12);
+}
+
+html[data-theme="dark"] .lang-row {
+    border-bottom-color: rgba(237, 241, 232, 0.16);
+}
+
+.lang-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.lang-row:first-child {
+    padding-top: 0;
+}
+
+.lang-name {
+    font-family: "rader";
+    font-style: italic;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.lang-dots {
+    display: flex;
+    gap: 0.4em;
+}
+
+.lang-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--fg);
+    background-color: transparent;
+}
+
+.lang-dot.filled {
+    background-color: var(--accent3);
+}
+
+/* hackathons */
+.hackathons-list {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75em;
+}
+
+.hackathon-card {
+    background-color: var(--bg2);
+    border: 2px solid var(--fg);
+    border-radius: 1.25em;
+    padding: 2em;
+    box-shadow: 5px 5px 0px var(--fg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    transition: transform 0.2s ease;
+}
+
+.hackathon-card:hover {
+    transform: translateY(-4px);
+}
+
+.hackathon-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1em;
+}
+
+.hackathon-card h3 {
+    font-size: 1.85rem;
+}
+
+.hackathon-meta {
+    font-family: "supply-mono";
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 0.35em;
+}
+
+.hackathon-badge {
+    flex-shrink: 0;
+    padding: 0.4em 0.85em;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background-color: var(--accent2);
+    color: #141414;
+    font-family: "supply-mono";
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+.hackathon-card a {
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* certifications */
+.certs-grid {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5em;
+}
+
+.cert-card {
+    background-color: var(--bg2);
+    border: 2px solid var(--fg);
+    border-radius: 1.25em;
+    padding: 1.75em;
+    box-shadow: 5px 5px 0px var(--fg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    transition: transform 0.2s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+}
+
+.cert-pill {
+    width: max-content;
+    padding: 0.3em 0.75em;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background-color: var(--accent3);
+    color: #141414;
+    font-family: "supply-mono";
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.cert-card.yellow .cert-pill {
+    background-color: var(--accent2);
+}
+
+.cert-card h3 {
+    font-size: 1.55rem;
+    line-height: 1.05;
+}
+
+.cert-issuer {
+    font-family: "supply-mono";
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-top: auto;
+}
+
 @media (max-width: 1000px) {
-    .experience-section .experience-header h1 {
-        font-size: 12vw;
+    .experience-section .experience-header h1,
+    .section-heading h1 {
+        font-size: 11vw;
     }
-    
+
     .experience-meta h2 {
         font-size: 2rem;
     }
-    
+
     .experience-details p {
         font-size: 1rem;
+    }
+
+    .edu-lang-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-card-top,
+    .hackathon-top {
+        flex-direction: column;
+    }
+
+    .edu-col h2,
+    .lang-col h2 {
+        font-size: 2.25rem;
+    }
+
+    .skills-section,
+    .edu-lang-section,
+    .hackathons-section,
+    .certifications-section {
+        padding: 4em 1.25em;
     }
 }

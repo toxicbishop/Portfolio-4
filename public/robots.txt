@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toxicbishop.github.io/Portfolio-4/sitemap.xml

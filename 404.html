@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | Pranav Arun</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/images/global/site-icon.png" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("portfolio-4-theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/globals.css" />
+    <style>
+      .notfound-wrap {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(to right, rgba(20, 20, 20, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+
+      html[data-theme="dark"] .notfound-wrap {
+        background-image:
+          linear-gradient(to right, rgba(237, 241, 232, 0.07) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(237, 241, 232, 0.07) 1px, transparent 1px);
+      }
+
+      .notfound-card {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+        background-color: var(--bg2);
+        border: 3px solid var(--fg);
+        border-radius: 1.5rem;
+        padding: 3rem 2.25rem;
+        text-align: center;
+        box-shadow: 10px 10px 0px var(--fg);
+      }
+
+      .notfound-tiles {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .tile {
+        width: 86px;
+        height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "rader";
+        font-style: italic;
+        font-size: 3.5rem;
+        color: #141414;
+        border: 3px solid var(--fg);
+        border-radius: 0.75rem;
+        box-shadow: 5px 5px 0px var(--fg);
+      }
+
+      .tile-1 { background-color: var(--accent1); transform: rotate(-4deg); }
+      .tile-2 { background-color: var(--accent2); transform: rotate(3deg); }
+      .tile-3 { background-color: var(--accent3); transform: rotate(-2deg); }
+
+      .notfound-card h1 {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        margin-bottom: 0.75rem;
+      }
+
+      .notfound-card p.ss {
+        opacity: 0.85;
+        margin-bottom: 1.5rem;
+      }
+
+      .path-pill {
+        display: inline-block;
+        max-width: 100%;
+        padding: 0.5rem 1rem;
+        margin-bottom: 2rem;
+        border: 2px solid var(--fg);
+        border-radius: 0.5rem;
+        background-color: var(--accent2);
+        color: #141414;
+        font-family: "supply-mono";
+        font-size: 0.8rem;
+        word-break: break-all;
+      }
+
+      .notfound-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .nf-btn {
+        padding: 0.7em 1.25em;
+        border: 2px solid var(--fg);
+        border-radius: 999px;
+        font-family: "supply-mono";
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        color: #141414;
+        box-shadow: 3px 3px 0px var(--fg);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .nf-btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px var(--fg);
+      }
+
+      .nf-home { background-color: var(--accent3); }
+      .nf-work { background-color: var(--accent1); }
+      .nf-contact { background-color: var(--bg); color: var(--fg); }
+      .nf-resume { background-color: var(--accent2); }
+
+      .nf-theme {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        padding: 0.55em 0.85em;
+        border: 2px solid var(--fg);
+        border-radius: 0.5rem;
+        background-color: var(--bg2);
+        color: var(--fg);
+        font-family: "supply-mono";
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 3px 3px 0px var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <button type="button" class="theme-toggle-btn nf-theme" aria-label="Switch to dark theme" aria-pressed="false">
+      <span class="theme-label">Dark</span>
+    </button>
+
+    <main class="notfound-wrap">
+      <div class="notfound-card">
+        <div class="notfound-tiles" aria-label="404">
+          <span class="tile tile-1">4</span>
+          <span class="tile tile-2">0</span>
+          <span class="tile tile-3">4</span>
+        </div>
+        <h1>Lost in the layout.</h1>
+        <p class="ss">Nothing lives at this URL. The page may have moved or never existed.</p>
+        <div class="path-pill" id="missingPath">GET /...</div>
+        <div class="notfound-actions">
+          <a href="./" class="nf-btn nf-home">Back Home</a>
+          <a href="./work.html" class="nf-btn nf-work">All Projects</a>
+          <a href="./contact.html" class="nf-btn nf-contact">Contact</a>
+          <a href="./assets/Pranav-Arun-Resume.pdf" download="Pranav-Arun-Resume.pdf" class="nf-btn nf-resume">Resume ↓</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      var el = document.getElementById("missingPath");
+      if (el) el.textContent = "GET " + window.location.pathname;
+    </script>
+    <script type="module" src="/js/theme.js"></script>
+    <script type="module" src="/js/easter-egg.js"></script>
+  </body>
+</html>
